@@ -1,0 +1,23 @@
+package Student_management;
+import java.util.ArrayList;
+
+
+public class Student_interface{
+
+    public static void main(String[] args) {
+
+        ArrayList<Student> n=new ArrayList<>();
+        n.add(new Student(101,95,"atha"));
+        n.add(new Student(404,52,"tarun"));
+        n.add(new Student(303,98,"naman"));
+
+//        n.get(0).search_id(n);
+//        n.get(0).update_marks(54);
+//       ` n.get(0).add_new_students(n);
+//        n.get(0).delete_student(n);
+//        n.get(0).details_show_All(n);
+//
+         n.get(0).highest_mark(n);
+    }
+    }
+
