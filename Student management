@@ -1,1 +1,122 @@
 
+package Student_management;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Student {
+    Scanner sc = new Scanner(System.in);
+    int id;
+    String name;
+    private int marks;
+
+    Student(int id, int marks, String name) {
+        this.id = id;
+        this.marks = marks;
+        this.name = name;
+    }
+
+    void add_new_students(ArrayList<Student> n) {
+        System.out.println("Enter the id");
+        int id = sc.nextInt();
+        System.out.println("Enter the marks");
+        int marks = sc.nextInt();
+        System.out.println("Enter the name");
+        String name = sc.next();
+        n.add(new Student(id, marks, name));
+        details_show_All(n);
+    }
+
+    void details_show_All(ArrayList<Student> n) {
+        for (int i = 0; i < n.size(); i++) {
+            Student s = n.get(i);
+            System.out.println("1.Std_id=" + s.id + " 2.student_name=" + s.name + " 3.marks=" + s.marks);
+
+            s.check_Result();
+        }
+    }
+
+    void update_marks(ArrayList<Student> n) {
+        System.out.println("Enter the new marks for id ");
+        int updated_mark = sc.nextInt();
+        if (updated_mark > 0 && updated_mark <= 100) {
+            this.marks = updated_mark;
+            System.out.println("updated mark is =" + updated_mark + " ");
+            details_show_All(n);
+        } else {
+            System.out.println("Marks is not valid");
+        }
+
+    }
+
+    void check_Result() {
+        if (marks >= 75 && marks <= 100) {
+            System.out.println("Grade A");
+        } else if (marks < 75 && marks >= 50) {
+            System.out.println("Grade B");
+        } else if (marks < 50 && marks >= 25) {
+            System.out.println("Grade C");
+        } else if (marks < 25 && marks >= 0) {
+            System.out.println("Grade D");
+        } else {
+            System.out.println("Invalid marks");
+        }
+    }
+
+    void delete_student(ArrayList<Student> n) {
+        System.out.println("Enter the id to delete Student ");
+        int p = sc.nextInt();
+        for (Student s : n) {
+            if (s.id == p) {
+                n.remove(s);
+                return;
+            }
+        }
+    }
+
+    void highest_mark(ArrayList<Student> n) {
+        int id1 = 0;
+        int mark = 0;
+        String name = "";
+        for (Student s : n) {
+            if (s.marks > mark) {
+                mark = s.marks;
+                id1 = s.id;
+                name = s.name;
+            }
+        }
+        if (n.isEmpty()) {
+            System.out.println("No students available");
+        }
+
+        System.out.println("std_id=" + id1 + " 2.student_name=" + name + " 3.marks=" + mark);
+
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" +
+
+                ", id=" + id +
+                ", name='" + name + '\'' +
+                ", marks=" + marks +
+                '}';
+    }
+
+    void search_id(ArrayList<Student> n) {
+        System.out.println("Enter the id to search");
+        int a = sc.nextInt();
+        for (Student s : n) {
+            if (s.id == a) {
+                System.out.println("std_id= " + s.id + " 2.student_name= " + s.name + " 3.marks= " + s.marks);
+//            s.update_marks(n);
+                return;
+            }
+        }
+        System.out.println("Student is not found");
+    }
+}
+
+
+
+
